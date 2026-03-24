@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ari Spa Estética | Adri - Florida, Buenos Aires</title>
+<meta name="description" content="Centro de estética en Florida, Buenos Aires. Especialista en drenaje linfático, masajes y tratamientos corporales. Antonio Malaver, Florida. Tel: 011 4980-6647. 4.9 estrellas en Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f2e4e8;
+    --blush-mid: #e8d0d8;
+    --blush-dark: #d4b0bc;
+    --sage: #8fa68a;
+    --sage-light: #b8ccb4;
+    --sage-pale: rgba(143,166,138,0.12);
+    --dusty-rose: #c4788a;
+    --dusty-light: #d89aaa;
+    --dusty-pale: rgba(196,120,138,0.1);
+    --warm-white: #fdfaf8;
+    --cream: #f8f3ef;
+    --cream-mid: #ede5dd;
+    --text: #2a1e1e;
+    --text-mid: #5a3a3a;
+    --text-light: #9a7878;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; color: var(--text); background: var(--warm-white); overflow-x: hidden; }
+
+  /* ─── PETALS ANIMATION ─── */
+  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal {
+    position: absolute;
+    top: -20px;
+    font-size: 0.9rem;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+  .petal:nth-child(1){left:8%;animation-duration:12s;animation-delay:0s;font-size:0.7rem}
+  .petal:nth-child(2){left:20%;animation-duration:15s;animation-delay:3s}
+  .petal:nth-child(3){left:35%;animation-duration:13s;animation-delay:7s;font-size:0.6rem}
+  .petal:nth-child(4){left:55%;animation-duration:16s;animation-delay:1s}
+  .petal:nth-child(5){left:70%;animation-duration:11s;animation-delay:5s;font-size:0.8rem}
+  .petal:nth-child(6){left:85%;animation-duration:14s;animation-delay:9s;font-size:0.65rem}
+  @keyframes fall {
+    0%{transform:translateY(-20px) rotate(0deg);opacity:0}
+    10%{opacity:0.4}
+    90%{opacity:0.2}
+    100%{transform:translateY(100vh) rotate(360deg);opacity:0}
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(253,250,248,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--blush-mid);
+    padding: 0 60px;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled { box-shadow: 0 2px 28px rgba(196,120,138,0.1); }
+
+  .nav-logo { display: flex; flex-direction: column; line-height: 1.1; }
+
+  .nav-logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--dusty-rose);
+    letter-spacing: 0.04em;
+  }
+
+  .nav-logo-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--dusty-rose); }
+
+  .btn-nav {
+    background: linear-gradient(135deg, var(--dusty-rose), var(--dusty-light)) !important;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 16px rgba(196,120,138,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-nav:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(196,120,138,0.45) !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    padding-top: 74px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, var(--blush) 0%, var(--cream) 50%, rgba(143,166,138,0.15) 100%);
+  }
+
+  /* Decorative circle */
+  .hero-circle-deco {
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 100px solid rgba(196,120,138,0.06);
+    pointer-events: none;
+  }
+
+  .hero-circle-deco2 {
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(143,166,138,0.06);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-left { }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.2s forwards;
+  }
+
+  .hero-eyebrow::before { content: '🌸'; font-size: 0.9rem; }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+
+  .hero-title em { font-style: italic; color: var(--dusty-rose); }
+
+  .hero-adri {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.45s forwards;
+  }
+
+  .hero-line {
+    width: 50px; height: 2px;
+    background: linear-gradient(to right, var(--dusty-rose), var(--sage));
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 36px;
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.75s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: linear-gradient(135deg, var(--dusty-rose), var(--dusty-light));
+    color: white;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    box-shadow: 0 6px 20px rgba(196,120,138,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(196,120,138,0.45); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: white;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    border: 1.5px solid var(--blush-mid);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--dusty-rose); color: var(--dusty-rose); transform: translateY(-2px); }
+
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  .hero-meta-item svg { color: var(--dusty-rose); flex-shrink: 0; }
+
+  /* Hero right — image + rating */
+  .hero-right {
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-img-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-img-main img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s;
+  }
+
+  .hero-img-main:hover img { transform: scale(1.05); }
+
+  .hero-img-accent {
+    position: absolute;
+    bottom: 30px; left: -30px;
+    width: 45%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--warm-white);
+    box-shadow: 0 10px 30px rgba(196,120,138,0.2);
+  }
+
+  .hero-img-accent img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .hero-rating-badge {
+    position: absolute;
+    top: 30px; right: -16px;
+    background: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 32px rgba(196,120,138,0.15);
+    text-align: center;
+  }
+
+  .rb-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--dusty-rose); line-height: 1; }
+  .rb-stars { color: #f59e0b; font-size: 0.8rem; letter-spacing: 2px; margin: 3px 0; }
+  .rb-label { font-size: 0.68rem; color: var(--text-light); }
+
+  /* ─── SHARED ─── */
+  .section-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--dusty-rose);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-tag::before { content: '🌿'; font-size: 0.7rem; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .section-title em { font-style: italic; color: var(--dusty-rose); }
+
+  /* ─── SERVICIOS ─── */
+  #servicios {
+    background: var(--warm-white);
+    padding: 110px 60px;
+    position: relative;
+  }
+
+  .servicios-header { text-align: center; margin-bottom: 70px; }
+  .servicios-header .section-tag { justify-content: center; }
+  .servicios-header .section-tag::before { content: '🌿'; }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .serv-card {
+    background: white;
+    border-radius: 28px;
+    padding: 40px 30px;
+    text-align: center;
+    border: 1.5px solid var(--blush-mid);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .serv-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--dusty-rose), var(--sage-light));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .serv-card:hover { border-color: var(--blush-dark); box-shadow: 0 16px 50px rgba(196,120,138,0.12); transform: translateY(-6px) !important; }
+  .serv-card:hover::before { transform: scaleX(1); }
+
+  .serv-icon-wrap {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blush), var(--blush-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 20px;
+    transition: background 0.3s;
+  }
+
+  .serv-card:hover .serv-icon-wrap { background: linear-gradient(135deg, var(--dusty-pale), var(--blush)); }
+
+  .serv-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .serv-desc { font-size: 0.84rem; color: var(--text-mid); line-height: 1.7; font-weight: 300; }
+
+  /* ─── SOBRE ADRI ─── */
+  #adri {
+    background: var(--cream);
+    padding: 110px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .adri-deco {
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 80px solid rgba(196,120,138,0.06);
+    pointer-events: none;
+  }
+
+  .adri-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+  }
+
+  .adri-img-wrap { position: relative; }
+
+  .adri-img-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(196,120,138,0.15);
+  }
+
+  .adri-img-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .adri-badge {
+    position: absolute;
+    bottom: 20px; right: -20px;
+    background: linear-gradient(135deg, var(--dusty-rose), var(--dusty-light));
+    color: white;
+    padding: 20px 22px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(196,120,138,0.4);
+  }
+
+  .adri-badge .stars { font-size: 1rem; letter-spacing: 2px; margin-bottom: 4px; }
+  .adri-badge .num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; line-height: 1; display: block; }
+  .adri-badge .lbl { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+
+  .adri-content p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-top: 20px;
+  }
+
+  .adri-quote {
+    margin-top: 32px;
+    padding: 24px 28px;
+    background: white;
+    border-radius: 20px;
+    border-left: 4px solid var(--dusty-rose);
+    box-shadow: 0 4px 20px rgba(196,120,138,0.08);
+  }
+
+  .adri-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .adri-quote cite {
+    font-size: 0.75rem;
+    color: var(--dusty-rose);
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── PROCESO ─── */
+  #proceso {
+    background: var(--warm-white);
+    padding: 110px 60px;
+  }
+
+  .proceso-header { text-align: center; margin-bottom: 70px; }
+
+  .proceso-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .proceso-steps::before {
+    content: '';
+    position: absolute;
+    top: 34px;
+    left: calc(12.5% + 16px);
+    right: calc(12.5% + 16px);
+    height: 1px;
+    background: linear-gradient(to right, var(--dusty-rose), var(--sage-light));
+    opacity: 0.3;
+  }
+
+  .paso {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .paso-icon {
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--blush-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 16px rgba(196,120,138,0.08);
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .paso:hover .paso-icon {
+    background: var(--blush);
+    border-color: var(--dusty-rose);
+    box-shadow: 0 8px 24px rgba(196,120,138,0.2);
+  }
+
+  .paso-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .paso-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; font-weight: 300; }
+
+  /* ─── RESEÑAS ─── */
+  #resenas {
+    background: var(--blush);
+    padding: 110px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #resenas::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 450px; height: 450px;
+    border-radius: 50%;
+    background: rgba(196,120,138,0.08);
+    pointer-events: none;
+  }
+
+  .resenas-header { text-align: center; margin-bottom: 50px; }
+
+  .rating-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 60px;
+    background: white;
+    padding: 28px 40px;
+    border-radius: 20px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 30px rgba(196,120,138,0.1);
+  }
+
+  .rs-num { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 700; color: var(--dusty-rose); line-height: 1; }
+  .rs-right { display: flex; flex-direction: column; gap: 4px; }
+  .rs-stars { color: #f59e0b; font-size: 1.1rem; letter-spacing: 3px; }
+  .rs-count { font-size: 0.78rem; color: var(--text-light); }
+  .rs-badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dusty-rose); background: var(--dusty-pale); padding: 3px 10px; border-radius: 100px; width: fit-content; margin-top: 2px; }
+
+  .resenas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .resena-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid var(--blush-mid);
+    transition: box-shadow 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .resena-card:hover { box-shadow: 0 12px 40px rgba(196,120,138,0.15); transform: translateY(-4px) !important; }
+
+  .resena-stars { color: #f59e0b; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 14px; }
+
+  .resena-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 18px;
+  }
+
+  .resena-author { font-size: 0.82rem; font-weight: 600; color: var(--dusty-rose); }
+  .resena-date { font-size: 0.72rem; color: var(--text-light); margin-top: 2px; }
+
+  /* ─── FAQ ─── */
+  #faq {
+    background: var(--cream);
+    padding: 110px 60px;
+  }
+
+  .faq-header { text-align: center; margin-bottom: 50px; }
+
+  .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+  .faq-item {
+    background: white;
+    border-radius: 16px;
+    border: 1.5px solid var(--blush-mid);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .faq-item.open { border-color: var(--dusty-rose); box-shadow: 0 4px 20px rgba(196,120,138,0.1); }
+
+  .faq-q {
+    width: 100%; background: none; border: none;
+    padding: 18px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--text); text-align: left; gap: 16px;
+  }
+
+  .faq-q svg { flex-shrink: 0; transition: transform 0.3s; color: var(--dusty-rose); }
+  .faq-item.open .faq-q svg { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s;
+    font-size: 0.86rem; color: var(--text-mid);
+    line-height: 1.75; padding: 0 24px; font-weight: 300;
+  }
+
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 24px 18px; }
+
+  /* ─── CTA FINAL ─── */
+  #cta-final {
+    background: linear-gradient(135deg, var(--blush) 0%, white 50%, rgba(143,166,138,0.1) 100%);
+    padding: 130px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-deco {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 80px solid rgba(196,120,138,0.05);
+    pointer-events: none;
+  }
+
+  #cta-final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5.5vw, 5rem);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  #cta-final h2 em { font-style: italic; color: var(--dusty-rose); }
+
+  #cta-final p {
+    color: var(--text-mid);
+    font-size: 1rem;
+    margin-bottom: 48px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text);
+    padding: 60px 60px 28px;
+    color: rgba(253,250,248,0.5);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(253,250,248,0.08);
+  }
+
+  .footer-logo-main { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; font-style: italic; color: var(--dusty-light); margin-bottom: 2px; }
+  .footer-logo-sub { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--sage-light); margin-bottom: 16px; }
+  .footer-desc { font-size: 0.82rem; line-height: 1.75; margin-bottom: 20px; font-weight: 300; }
+
+  .footer-info-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.8rem; color: rgba(253,250,248,0.5); margin-bottom: 10px; font-weight: 300; }
+  .footer-info-item svg { color: var(--dusty-light); margin-top: 2px; flex-shrink: 0; }
+
+  .footer-col-title { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dusty-light); margin-bottom: 18px; font-weight: 600; }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(253,250,248,0.45); text-decoration: none; font-size: 0.82rem; font-weight: 300; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--dusty-light); }
+
+  .footer-bottom { text-align: center; font-size: 0.75rem; color: rgba(253,250,248,0.2); }
+
+  /* ─── WHATSAPP ─── */
+  .whatsapp-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 500;
+    background: #25D366; width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    animation: pulse-wa 2.5s infinite; text-decoration: none; transition: transform 0.3s;
+  }
+
+  .whatsapp-float:hover { transform: scale(1.1); animation: none; }
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse-wa {
+    0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5)}
+    50%{box-shadow:0 4px 40px rgba(37,211,102,0.8),0 0 0 8px rgba(37,211,102,0.1)}
+  }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1{transition-delay:0.1s} .d2{transition-delay:0.2s} .d3{transition-delay:0.3s} .d4{transition-delay:0.4s}
+
+  /* ─── MOBILE ─── */
+  @media(max-width:900px){
+    nav{padding:0 20px} .nav-links{display:none}
+    .hero-inner{grid-template-columns:1fr;padding:40px 24px 60px;gap:50px}
+    .hero-right{display:none}
+    #servicios,#adri,#proceso,#resenas,#faq,#cta-final{padding:80px 20px}
+    .servicios-grid{grid-template-columns:1fr}
+    .adri-inner{grid-template-columns:1fr;gap:40px}
+    .proceso-steps{grid-template-columns:1fr 1fr}
+    .proceso-steps::before{display:none}
+    .resenas-grid{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr;gap:30px}
+    footer{padding:40px 20px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Pétalos decorativos -->
+<div class="petals">
+  <span class="petal">🌸</span>
+  <span class="petal">🌺</span>
+  <span class="petal">🌸</span>
+  <span class="petal">🌿</span>
+  <span class="petal">🌸</span>
+  <span class="petal">🌺</span>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="nav-logo-main">Ari Spa Estética</span>
+    <span class="nav-logo-sub">Florida · Buenos Aires</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#adri">Sobre Adri</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://wa.me/5491149806647?text=Hola Adri! Quiero reservar un turno" class="btn-nav" target="_blank">Reservar turno 🌸</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circle-deco"></div>
+  <div class="hero-circle-deco2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Florida · Buenos Aires</div>
+      <h1 class="hero-title">Tu piel,<br>en <em>manos</em><br>expertas</h1>
+      <p class="hero-adri">con Adri 🌸</p>
+      <div class="hero-line"></div>
+      <p class="hero-desc">Un espacio de bienestar y relajación donde cada tratamiento está pensado para vos. Especialista en drenaje linfático, masajes y cuidado de la piel con técnicas y manos únicas.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/5491149806647?text=Hola Adri! Quiero reservar un turno" class="btn-primary" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.862L.06 23.03c-.111.383.245.74.628.629l5.24-1.473A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.99 0-3.852-.582-5.42-1.585l-.387-.243-4.016 1.128 1.13-4.013-.252-.398A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Reservar turno
+        </a>
+        <a href="tel:01149806647" class="btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 10.8 19.79 19.79 0 01.09 2.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Llamar
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Antonio Malaver, Florida, Pcia. de Buenos Aires
+        </div>
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Lun, Jue, Vie, Sáb 8–20 · Mié 15:30–20
+        </div>
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          4.9 estrellas · 25 reseñas Google
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-img-main">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Tratamiento facial Adri">
+      </div>
+      <div class="hero-img-accent">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=300&q=80" alt="Masaje drenaje">
+      </div>
+      <div class="hero-rating-badge">
+        <div class="rb-num">4.9</div>
+        <div class="rb-stars">★★★★★</div>
+        <div class="rb-label">25 reseñas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-header">
+    <p class="section-tag reveal">Lo que ofrezco</p>
+    <h2 class="section-title reveal d1">Mis <em>especialidades</em></h2>
+  </div>
+
+  <div class="servicios-grid">
+    <div class="serv-card reveal">
+      <div class="serv-icon-wrap">💆</div>
+      <div class="serv-name">Drenaje Linfático</div>
+      <div class="serv-desc">Técnica especializada para activar el sistema linfático, reducir la retención de líquidos y mejorar la circulación. Mi especialidad más solicitada.</div>
+    </div>
+    <div class="serv-card reveal d1">
+      <div class="serv-icon-wrap">🤲</div>
+      <div class="serv-name">Masajes Terapéuticos</div>
+      <div class="serv-desc">Masajes relajantes y descontracturantes con técnicas profesionales para liberar tensiones y reconectar con tu bienestar.</div>
+    </div>
+    <div class="serv-card reveal d2">
+      <div class="serv-icon-wrap">✨</div>
+      <div class="serv-name">Cuidado de la Piel</div>
+      <div class="serv-desc">Tratamientos faciales y corporales para mejorar la salud de tu piel en un entorno super relajado y profesional.</div>
+    </div>
+    <div class="serv-card reveal d1">
+      <div class="serv-icon-wrap">🌿</div>
+      <div class="serv-name">Tratamientos Corporales</div>
+      <div class="serv-desc">Envolturas, exfoliaciones y tratamientos reductores con seguimiento personalizado y resultados visibles.</div>
+    </div>
+    <div class="serv-card reveal d2">
+      <div class="serv-icon-wrap">💧</div>
+      <div class="serv-name">Hidratación Profunda</div>
+      <div class="serv-desc">Tratamientos de hidratación intensiva para recuperar la elasticidad y luminosidad de tu piel.</div>
+    </div>
+    <div class="serv-card reveal d3">
+      <div class="serv-icon-wrap">🌸</div>
+      <div class="serv-name">Sesión personalizada</div>
+      <div class="serv-desc">Consultame y diseñamos juntas el tratamiento ideal para tus necesidades específicas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE ADRI -->
+<section id="adri">
+  <div class="adri-deco"></div>
+  <div class="adri-inner">
+    <div class="adri-img-wrap reveal">
+      <div class="adri-img-main">
+        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=80" alt="Adri - Ari Spa Estética">
+      </div>
+      <div class="adri-badge">
+        <div class="stars">★★★★★</div>
+        <span class="num">4.9</span>
+        <span class="lbl">Google · 25 reseñas</span>
+      </div>
+    </div>
+
+    <div class="adri-content">
+      <p class="section-tag reveal">Sobre mí</p>
+      <h2 class="section-title reveal d1">Adri, tu <em>especialista</em><br>de confianza</h2>
+      <p class="reveal d2">Soy Adri, estética profesional especializada en drenaje linfático, masajes y cuidado de la piel. Mi trabajo es mi vocación y en cada sesión pongo todo mi conocimiento y dedicación.</p>
+      <p class="reveal d2">Me definen mis clientas con una palabra: manos únicas. El cuidado, la técnica y la atención personalizada que ofrezco hacen que quienes vienen una vez, vuelven siempre.</p>
+
+      <div class="adri-quote reveal d3">
+        <p>"Adri es experta y el servicio es excelente. Si estás buscando mejorar la salud de tu piel en un entorno super relajado, este es tu lugar."</p>
+        <cite>— Laura Mariño · Local Guide · Google ⭐⭐⭐⭐⭐</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="proceso-header">
+    <p class="section-tag reveal" style="justify-content:center;">Cómo trabajamos</p>
+    <h2 class="section-title reveal d1" style="text-align:center;">Tu <em>experiencia</em> paso a paso</h2>
+  </div>
+
+  <div class="proceso-steps">
+    <div class="paso reveal">
+      <div class="paso-icon">💬</div>
+      <div class="paso-title">Consultá</div>
+      <div class="paso-desc">Escribime por WhatsApp y contame qué necesitás. Te respondo rápido.</div>
+    </div>
+    <div class="paso reveal d1">
+      <div class="paso-icon">📅</div>
+      <div class="paso-title">Coordinamos</div>
+      <div class="paso-desc">Elegimos el día y horario que mejor te quede. Amplia disponibilidad.</div>
+    </div>
+    <div class="paso reveal d2">
+      <div class="paso-icon">🌸</div>
+      <div class="paso-title">Tu sesión</div>
+      <div class="paso-desc">Llegás, te relajás y te entregás a las manos de Adri. Un momento para vos.</div>
+    </div>
+    <div class="paso reveal d3">
+      <div class="paso-icon">✨</div>
+      <div class="paso-title">Resultados</div>
+      <div class="paso-desc">Salís renovada, relajada y con resultados visibles desde la primera sesión.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas">
+  <div class="resenas-header">
+    <p class="section-tag reveal" style="justify-content:center;">Testimonios</p>
+    <h2 class="section-title reveal d1" style="text-align:center;">Lo que dicen<br>mis <em>clientas</em></h2>
+  </div>
+
+  <div class="rating-showcase reveal d2">
+    <div class="rs-num">4.9</div>
+    <div class="rs-right">
+      <div class="rs-stars">★★★★★</div>
+      <div class="rs-count">25 reseñas en Google</div>
+      <div class="rs-badge">Altamente recomendable</div>
+    </div>
+  </div>
+
+  <div class="resenas-grid">
+    <div class="resena-card reveal">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Recomendadísima! Si estás buscando mejorar la salud de tu piel en un entorno super relajado, este es tu lugar. Adri es experta y el servicio es excelente."</p>
+      <div class="resena-author">Laura Mariño · Local Guide</div>
+      <div class="resena-date">Hace 2 meses · Google</div>
+    </div>
+    <div class="resena-card reveal d1">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Me hago drenaje con ella y el servicio es excelente. Super recomiendo! Unas manos únicas y super detallista!!"</p>
+      <div class="resena-author">Stell Krasevac · Local Guide</div>
+      <div class="resena-date">Hace 2 meses · Google</div>
+    </div>
+    <div class="resena-card reveal d2">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"UNA GENIA!!!!! Me hago drenaje y masajes, excelente profesional!!! Manos y técnicas profesionales! Recomiendo 100%"</p>
+      <div class="resena-author">Gabriela Theillet · Local Guide</div>
+      <div class="resena-date">Hace 2 meses · Google</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-header">
+    <p class="section-tag reveal" style="justify-content:center;">Consultas</p>
+    <h2 class="section-title reveal d1" style="text-align:center;">Preguntas <em>frecuentes</em></h2>
+  </div>
+
+  <div class="faq-list reveal d2">
+    <div class="faq-item">
+      <button class="faq-q">¿Cómo reservo un turno?
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Por WhatsApp al 011 4980-6647 o por Instagram. Te respondo rápido y coordinamos el día y horario que mejor te quede.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Cuántas sesiones necesito de drenaje linfático?
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Depende de cada caso. Algunas clientas sienten resultados desde la primera sesión. Lo evaluamos juntas en la primera consulta para armar el plan ideal para vos.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Es doloroso el drenaje linfático?
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">No, para nada. El drenaje linfático es un masaje suave y rítmico que produce una sensación muy relajante. La mayoría de las clientas se duermen durante la sesión.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Cuáles son los horarios de atención?
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Lunes, jueves, viernes y sábados de 8 a 20 hs. Miércoles de 15:30 a 20 hs. Martes variable. Domingos cerrado.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Dónde está el centro?
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Estamos en Antonio Malaver, Florida, Provincia de Buenos Aires. Consultame la dirección exacta por WhatsApp.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">¿Qué medios de pago aceptan?
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">Efectivo y transferencia bancaria. Consultame por métodos adicionales al momento de reservar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-deco"></div>
+  <h2 class="reveal">¿Te doy un<br><em>turno</em>? 🌸</h2>
+  <p class="reveal d1">Reservá ahora y empezá a sentir la diferencia. Tus manos expertas te están esperando en Florida.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/5491149806647?text=Hola Adri! Quiero reservar un turno en Ari Spa" class="btn-primary reveal d2" target="_blank">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.862L.06 23.03c-.111.383.245.74.628.629l5.24-1.473A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.99 0-3.852-.582-5.42-1.585l-.387-.243-4.016 1.128 1.13-4.013-.252-.398A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Reservar por WhatsApp
+    </a>
+    <a href="tel:01149806647" class="btn-secondary reveal d3">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 10.8 19.79 19.79 0 01.09 2.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      011 4980-6647
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-main">Ari Spa Estética</div>
+      <div class="footer-logo-sub">con Adri · Florida · Buenos Aires</div>
+      <p class="footer-desc">Centro de estética especializado en drenaje linfático, masajes y cuidado de la piel. Manos únicas y técnicas profesionales en Florida, Buenos Aires.</p>
+      <div class="footer-info-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Antonio Malaver, Florida, Pcia. de Buenos Aires
+      </div>
+      <div class="footer-info-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 10.8 19.79 19.79 0 01.09 2.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        011 4980-6647
+      </div>
+      <div class="footer-info-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Lun, Jue, Vie, Sáb 8–20 · Mié 15:30–20
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Especialidades</div>
+      <ul class="footer-links">
+        <li><a href="#">Drenaje Linfático</a></li>
+        <li><a href="#">Masajes Terapéuticos</a></li>
+        <li><a href="#">Cuidado de la Piel</a></li>
+        <li><a href="#">Tratamientos Corporales</a></li>
+        <li><a href="#">Sesión personalizada</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#adri">Sobre Adri</a></li>
+        <li><a href="#proceso">Cómo funciona</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="https://wa.me/5491149806647" target="_blank">Reservar turno</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Ari Spa Estética · con Adri · Florida, Buenos Aires 🌸</div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/5491149806647?text=Hola Adri! Quiero reservar un turno en Ari Spa" class="whatsapp-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.862L.06 23.03c-.111.383.245.74.628.629l5.24-1.473A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.99 0-3.852-.582-5.42-1.585l-.387-.243-4.016 1.128 1.13-4.013-.252-.398A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<script>
+  const obs = new IntersectionObserver(e => {
+    e.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  ['serv-card','resena-card'].forEach(cls => {
+    document.querySelectorAll('.' + cls).forEach((el, i) => {
+      new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) setTimeout(() => {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+            e.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s, transform 0.3s';
+          }, i * 100);
+        });
+      }, { threshold: 0.1 }).observe(el);
+    });
+  });
+
+  document.querySelectorAll('.paso').forEach((el, i) => {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) setTimeout(() => {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          e.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        }, i * 120);
+      });
+    }, { threshold: 0.1 }).observe(el);
+  });
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
